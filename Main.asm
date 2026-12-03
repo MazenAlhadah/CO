@@ -74,7 +74,7 @@ main PROC
     ;COA_PrintText statusLabel,statusText
     ;COA_PrintArray resultLabel,checkValue,1,TYPE checkValue,0,0
     
-    COA_PrintArray offsets_label,byteoffsets,LENGTHOF byteoffsets,TYPE byteoffsets,0,1
+    COA_PrintArray offsets_label,byteoffsets,LENGTHOF byteoffsets,TYPE byteoffsets,0,0
     COA_PrintArray decoded_label,decoded_values,LENGTHOF decoded_values,TYPE decoded_values,0,0
     COA_PrintArray total_label,totalvalues,1,TYPE totalvalues,0,0
     
