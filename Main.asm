@@ -64,8 +64,8 @@ main PROC
 
     mov totalvalues,edx
 
-;resultsReady:
-;    nop                         ; breakpoint: checkValue = 12
+resultsReady:
+    nop                         ; breakpoint: checkValue = 12
 
     ; Stage 4: display named computed results.
     mov edx,OFFSET titleText
