@@ -11,15 +11,15 @@ INCLUDE COAOutput.inc
     ;checkValue DWORD ?
     ; TODO: declare assigned inputs, constants and result variables.
 
-    lookuptable WORD 10,20,30,40,100,200,300,65535
+    lookupTable WORD 10, 20, 30, 40, 100, 200, 300, 65535 
 
-    encoded_indices BYTE 7,0,3,7,1,2
+    encodedIndices BYTE 7, 0, 3, 7, 1, 2
 
 
-    decoded_values WORD 6 DUP(?)
+    decodedValues WORD 6 DUP(?)
 
-    byteoffsets DWORD 6 DUP(?)
-    totalvalues DWORD 0
+    byteOffsets DWORD 6 DUP(?)
+    totalValue DWORD 0
 
     titletext      BYTE "LOOKUP TABLE DATA RECONSTRUCTION ENGINE", 0
     offsets_label   BYTE "Relative byte offsets: ", 0
@@ -31,7 +31,7 @@ INCLUDE COAOutput.inc
 main PROC
     ; Stage 1: initialize registers, counters, and pointers as needed.
     
-    mov ecx,LENGTHOF encoded_indices
+    mov ecx,LENGTHOF encodedIndices
 
     mov esi,0
     mov edi,0
@@ -43,12 +43,12 @@ main PROC
     ;mov eax,7 ;add eax,5
 
     loop1:
-    movzx eax,encoded_indices[esi]
+    movzx eax,encodedIndices[esi]
 
     add eax,eax
-    mov byteoffsets[ebx],eax
-    mov ax,lookuptable[eax]
-    mov decoded_values[edi],ax
+    mov byteOffsets[ebx],eax
+    mov ax,lookupTable[eax]
+    mov decodedValues[edi],ax
     movzx eax,ax
     add edx,eax
 
@@ -62,7 +62,7 @@ main PROC
     ; Stage 3: store all required results.
     ;mov checkValue,eax
 
-    mov totalvalues,edx
+    mov totalValue,edx
 
 resultsReady:
     nop                         ; breakpoint: checkValue = 12
@@ -74,10 +74,12 @@ resultsReady:
     ;COA_PrintText statusLabel,statusText
     ;COA_PrintArray resultLabel,checkValue,1,TYPE checkValue,0,0
     
-    COA_PrintArray offsets_label,byteoffsets,LENGTHOF byteoffsets,TYPE byteoffsets,0,0
-    COA_PrintArray decoded_label,decoded_values,LENGTHOF decoded_values,TYPE decoded_values,0,0
-    COA_PrintArray total_label,totalvalues,1,TYPE totalvalues,0,0
+    COA_PrintArray offsets_label,byteOffsets,LENGTHOF byteOffsets,TYPE byteOffsets,0,0
+    COA_PrintArray decoded_label,decodedValues,LENGTHOF decodedValues,TYPE decodedValues,0,0
+    COA_PrintArray total_label,totalValue,1,TYPE totalValue,0,0
     
+evidenceReady:
+    nop
     exit
 main ENDP
 END main
